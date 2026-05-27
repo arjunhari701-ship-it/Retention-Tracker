@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CB Retention Outreach — 2-Week Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/1.119.0/iconfont/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1e35;--navy2:#162540;
+  --green:#0d7a42;--green2:#14a854;--greenp:#e8f7ef;--greenb:#9dd4b5;
+  --amber:#7a3c00;--amberp:#fef3e0;--amberb:#e8c080;
+  --red:#6b1a1a;--redp:#fdecea;--redb:#f5b0a0;
+  --blue:#185fa5;--bluep:#eef4fc;
+  --purple:#4a1d7a;--purplep:#f0eafa;
+  --gray:#5f5e5a;--grayp:#f1efe8;
+  --teal:#0f6e56;--tealp:#e1f5ee;
+  --white:#fff;--ink:#1a2030;--ink2:#4a5568;--ink3:#8a9ab0;
+  --border:#dde8f0;--surface:#f4f7fb;--surface2:#eaeff6;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 1px 6px rgba(15,30,53,.07);--shadow-md:0 4px 18px rgba(15,30,53,.11);
+}
+html{background:var(--surface);min-height:100%}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--surface);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.topbar{background:var(--navy);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.tb-left{display:flex;align-items:center;gap:10px}
+.tb-dot{width:8px;height:8px;border-radius:50%;background:var(--green2)}
+.tb-title{font-family:'DM Serif Display',serif;font-size:16px;color:#fff}
+.tb-sub{font-size:11px;color:rgba(255,255,255,.35);margin-left:6px}
+.tb-badge{font-size:11px;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);padding:4px 12px;border-radius:20px}
+
+.wrap{max-width:1000px;margin:0 auto;padding:2rem}
+
+.page-eyebrow{font-size:12px;color:var(--ink3);margin-bottom:4px}
+.page-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--ink3);margin-bottom:1.75rem}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi{border-radius:var(--radius-sm);padding:1rem;position:relative;overflow:hidden}
+.kpi.default{background:var(--surface2)}
+.kpi.success{background:var(--greenp)}
+.kpi.warning{background:var(--amberp)}
+.kpi.neutral{background:var(--surface2)}
+.kpi-lbl{font-size:11px;color:var(--ink3);margin-bottom:6px}
+.kpi.success .kpi-lbl{color:var(--green)}
+.kpi.warning .kpi-lbl{color:var(--amber)}
+.kpi-val{font-family:'DM Serif Display',serif;font-size:28px;color:var(--ink);line-height:1}
+.kpi.success .kpi-val{color:var(--green2)}
+.kpi.warning .kpi-val{color:var(--amber)}
+.kpi-sub{font-size:11px;color:var(--ink3);margin-top:5px}
+.kpi.success .kpi-sub{color:var(--green)}
+.kpi.warning .kpi-sub{color:var(--amber)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+.card-ttl{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);margin-bottom:3px}
+.card-sub{font-size:12px;color:var(--ink3);margin-bottom:12px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+
+.hot-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.hot-card{border-radius:var(--radius-sm);padding:10px 12px}
+.hot-card.green{background:var(--greenp)}
+.hot-card.amber{background:var(--amberp)}
+.hot-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.hot-email{font-size:12px;font-weight:600;color:var(--green)}
+.hot-card.amber .hot-email{color:var(--amber)}
+.hot-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.7);color:var(--green);white-space:nowrap}
+.hot-card.amber .hot-badge{color:var(--amber)}
+.hot-note{font-size:12px;color:var(--ink2);line-height:1.5}
+
+.alert{border-radius:var(--radius-sm);padding:.9rem 1rem;display:flex;align-items:flex-start;gap:10px;margin-bottom:1rem}
+.alert.danger{background:var(--redp);border:1px solid var(--redb)}
+.alert i{font-size:18px;flex-shrink:0;margin-top:1px;color:var(--red)}
+.alert-ttl{font-size:13px;font-weight:600;color:var(--red);margin-bottom:3px}
+.alert-body{font-size:12px;color:var(--ink2);line-height:1.6}
+
+.progress-section{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.prog-ttl{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);margin-bottom:1rem}
+.prog-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--surface)}
+.prog-row:last-child{border-bottom:none}
+.prog-lbl{font-size:13px;color:var(--ink);min-width:140px}
+.prog-bg{flex:1;background:var(--surface2);border-radius:3px;height:8px;overflow:hidden}
+.prog-fill{height:8px;border-radius:3px;transition:width .5s}
+.prog-val{font-size:12px;font-weight:600;color:var(--ink);min-width:36px;text-align:right}
+
+.footer{text-align:center;padding:2rem 0 1rem;font-size:12px;color:var(--ink3)}
+
+@media(max-width:680px){
+  .grid2{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:1.25rem}
+  .topbar{padding:0 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-dot"></div>
+    <span class="tb-title">Faya Corporation</span>
+    <span class="tb-sub">CapBargain Retention Outreach</span>
+  </div>
+  <div class="tb-badge">2-week update · May 2026</div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-eyebrow">CapBargain · retention outreach · May 2026</div>
+  <div class="page-title">2-week progress report</div>
+  <div class="page-sub">409 customers assigned · 5 CSRs · customers with 2+ previous orders who have not ordered in 12+ months</div>
+
+  <div class="kpi-strip">
+    <div class="kpi default">
+      <div class="kpi-lbl">Total assigned</div>
+      <div class="kpi-val">409</div>
+      <div class="kpi-sub">5 CSRs</div>
+    </div>
+    <div class="kpi default">
+      <div class="kpi-lbl">Contacted</div>
+      <div class="kpi-val">159</div>
+      <div class="kpi-sub">38.4% of total</div>
+    </div>
+    <div class="kpi default">
+      <div class="kpi-lbl">Connected</div>
+      <div class="kpi-val">29</div>
+      <div class="kpi-sub">spoke to customer</div>
+    </div>
+    <div class="kpi success">
+      <div class="kpi-lbl">Interested</div>
+      <div class="kpi-val">3</div>
+      <div class="kpi-sub">+ 1 discount accepted</div>
+    </div>
+    <div class="kpi warning">
+      <div class="kpi-lbl">Follow-up later</div>
+      <div class="kpi-val">32</div>
+      <div class="kpi-sub">both attempts unanswered</div>
+    </div>
+    <div class="kpi default">
+      <div class="kpi-lbl">Still pending</div>
+      <div class="kpi-val">255</div>
+      <div class="kpi-sub">not yet contacted</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-ttl">Outcome breakdown</div>
+      <div class="card-sub">of 159 contacted</div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#888780"></span>VM / no answer 98</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#BA7517"></span>Follow-up later 32</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#E24B4A"></span>Disconnected 13</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#534AB7"></span>Not interested 12</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Interested 3</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#5DCAA5"></span>Discount accepted 1</span>
+      </div>
+      <div style="position:relative;height:200px;">
+        <canvas id="c1" role="img" aria-label="Doughnut chart of outreach outcomes">Outcomes: VM/no answer 98, follow-up later 32, disconnected 13, not interested 12, interested 3, discount accepted 1.</canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-ttl">Why not interested</div>
+      <div class="card-sub">12 declined — reasons logged</div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#E24B4A"></span>Business closed</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#BA7517"></span>Went to Otto</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#534AB7"></span>DNC / wrong contact</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#888780"></span>No reason / busy</span>
+      </div>
+      <div style="position:relative;height:200px;">
+        <canvas id="c2" role="img" aria-label="Bar chart of not-interested reasons">Reasons: business closed 4, went to Otto 3, DNC/wrong 2, no reason/busy 3.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="prog-ttl">Overall outreach progress</div>
+    <div class="prog-row">
+      <div class="prog-lbl">Contacted</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:38.4%;background:var(--blue);"></div></div>
+      <div class="prog-val">159</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-lbl">VM / no answer</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:61.6%;background:var(--gray);"></div></div>
+      <div class="prog-val">98</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-lbl">Follow-up later</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:20%;background:var(--amber);"></div></div>
+      <div class="prog-val">32</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-lbl">Not interested</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:7.5%;background:var(--purple);"></div></div>
+      <div class="prog-val">12</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-lbl">Disconnected</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:8.2%;background:var(--red);"></div></div>
+      <div class="prog-val">13</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-lbl">Interested + discount</div>
+      <div class="prog-bg"><div class="prog-fill" style="width:2.5%;background:var(--green2);"></div></div>
+      <div class="prog-val">4</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-ttl">Hot leads &amp; discount accepted</div>
+    <div class="card-sub">Action required this week — follow up before leads go cold</div>
+    <div class="hot-list">
+      <div class="hot-card green">
+        <div class="hot-hdr">
+          <span class="hot-email">Ashleypeterson242@gmail.com</span>
+          <span class="hot-badge">Interested + discount accepted</span>
+        </div>
+        <div class="hot-note">Bulk order requirements. Accepted 5% discount offer. Send quote with BACK5 applied and confirm order details.</div>
+      </div>
+      <div class="hot-card green">
+        <div class="hot-hdr">
+          <span class="hot-email">Bennecus@yahoo.com</span>
+          <span class="hot-badge">Discount accepted</span>
+        </div>
+        <div class="hot-note">Interested to purchase again. Follow up with product options and confirm discount code BACK5.</div>
+      </div>
+      <div class="hot-card amber">
+        <div class="hot-hdr">
+          <span class="hot-email">camblake19@icloud.com</span>
+          <span class="hot-badge">Interested — resolve issue first</span>
+        </div>
+        <div class="hot-note">Quality complaint — 6-panel hat stitching issue + shipping address problem. Resolve complaint before re-engaging for order.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert danger">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+    <div>
+      <div class="alert-ttl">Competitive signal — Otto</div>
+      <div class="alert-body">3 of 12 not-interested customers stated they went directly to Otto (CapBargain vendor). That is 25% of all negative responses citing a specific competitor. This warrants management attention and investigation into why customers are bypassing Faya in favour of the vendor directly.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Faya Corporation · CapBargain Retention Outreach · 2-week update · May 2026 · Prepared by Ryan Soto
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+const tick = isDark ? '#aaa' : '#666';
+const tf = { size: 11, family: "'DM Sans', sans-serif" };
+
+new Chart(document.getElementById('c1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['VM / no answer','Follow-up later','Disconnected','Not interested','Interested','Discount accepted'],
+    datasets: [{
+      data: [98, 32, 13, 12, 3, 1],
+      backgroundColor: ['#888780','#BA7517','#E24B4A','#534AB7','#1D9E75','#5DCAA5'],
+      borderWidth: 2,
+      borderColor: isDark ? '#1a1a1a' : '#fff'
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ' ' + c.label + ': ' + c.parsed } }
+    },
+    cutout: '60%'
+  }
+});
+
+new Chart(document.getElementById('c2'), {
+  type: 'bar',
+  data: {
+    labels: ['Business closed','Went to Otto','DNC / wrong','No reason / busy'],
+    datasets: [{
+      data: [4, 3, 2, 3],
+      backgroundColor: ['#E24B4A','#BA7517','#534AB7','#888780'],
+      borderRadius: 5,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ' ' + c.parsed.y + ' customers' } }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { color: tick, font: tf, stepSize: 1 },
+        grid: { color: grid }
+      },
+      x: {
+        ticks: { color: tick, font: tf, maxRotation: 0 },
+        grid: { display: false }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
